@@ -3,9 +3,9 @@
 Integração entre **Zabbix** e **TopDesk**: cria, atualiza e fecha chamados automaticamente a partir de alertas do Zabbix, com regras de roteamento (urgência, impacto, operador, cliente etc.) configuráveis por um módulo dentro do próprio frontend do Zabbix.
 
 - `godesk` — binário Go que processa os alertas e fala com a API do TopDesk. Roda como *alertscript* (one-shot, invocado pelo Zabbix) ou como serviço systemd residente (`godesk serve`, HTTP local).
-- `godesk-client` — módulo frontend do Zabbix (editor/visualizador do YAML de regras) + um binário auxiliar que sincroniza esse YAML com o `godesk serve`, para quando o frontend e o servidor estão em hosts diferentes.
+- `godesk-client` — módulo frontend do Zabbix (rules, fluxos, dependências e arquitetura, com telas de edição e de visualização) + um binário auxiliar que valida o que é salvo e sincroniza com o `godesk serve`.
 
-Mais detalhes de arquitetura em [module.md](module.md).
+Ordem de configuração: instalar (1–2) → arquivos `.env` e token do Zabbix (3) → módulo (4) → rules e tag `RuleName` (5) → Media Type e Action (6) → opcionais: Teams (7), dependências (8–9) e fluxos (10).
 
 ## Instalação (via apt)
 
@@ -38,33 +38,75 @@ Instala o módulo do Zabbix (`/usr/share/zabbix/ui/modules/goDesk`) e o binário
 ### 3. Configurar
 
 Arquivos em `/etc/zabbix/godesk/` (criados com valores de exemplo na instalação — edite antes de usar):
-**IMPORTANTE** Caso seu Zabbix Server e Zabbix Front estejam na mesma máquina, o arquivo **godesk-service.env** não é necessário configurar, pois o servidor vai conseguir interpretar os dados localmente.
 
-| Arquivo | Onde | Para quê |
-|---|---|---|
-| `godesk-config.yaml` | host do servidor | regras de roteamento (urgência, impacto, operador, cliente) — normalmente editado pela UI do Zabbix, não à mão |
-| `godesk-smtp-config.env` | host do servidor | credenciais SMTP, se `send_email` estiver ativo em alguma regra |
-| `godesk-service.env` | host do servidor | `GODESK_LISTEN_ADDR`/`GODESK_SERVICE_TOKEN` do `godesk serve`, TopDesk padrão (`GODESK_TOPDESK_DOMAIN/USER/PASS`), Zabbix padrão (`GODESK_ZABBIX_URL/KEY`) e intervalo do healthcheck (`GODESK_HEALTHCHECK_INTERVAL`) |
-| `godesk-client.env` | host do frontend (só se `godesk-client` estiver instalado) | `GODESK_SERVER_URL` e `GODESK_SERVICE_TOKEN` — precisa bater com o token do `godesk-service.env` do servidor |
+| Arquivo | Onde | Obrigatório | Para quê |
+|---|---|---|---|
+| `godesk-service.env` | host do servidor | **sim** | TopDesk (`GODESK_TOPDESK_DOMAIN/USER/PASS`), Zabbix (`GODESK_ZABBIX_URL/KEY`), endereço e token do `godesk serve` (`GODESK_LISTEN_ADDR`/`GODESK_SERVICE_TOKEN`) e intervalo do healthcheck |
+| `godesk-smtp-config.env` | host do servidor | só com e-mail | SMTP (`TOPDESK_SMTP_HOST/PORT/USER/PASS/FROM`), se alguma rule ou fluxo envia e-mail |
+| `godesk-client.env` | host do frontend | **sim** | `GODESK_SERVER_URL` e `GODESK_SERVICE_TOKEN` (o mesmo token do `godesk-service.env`). Mesmo com frontend e servidor na mesma máquina: sem ele o save funciona, mas a UI mostra erro de sincronização |
+| `godesk-config.yaml`, `godesk-flows.yaml`, `godesk-dependencies*.yaml` | os dois | — | rules, fluxos e dependências — editados pela UI do Zabbix, não à mão |
 
 Depois de editar `godesk-service.env`, reinicie o serviço:
 ```bash
 sudo systemctl restart godesk
 ```
 
+**Token da API do Zabbix (`GODESK_ZABBIX_KEY`)**: crie um usuário de API (ex: `godesk`) com acesso de **leitura** aos grupos de hosts monitorados e uma role com permissão para **reconhecer problemas**, **adicionar comentários** e — se usar o bloco *Ação no Zabbix* — **mudar severidade** e **suprimir problemas**. Métodos usados: `host.get`, `hostgroup.get`, `event.get`, `problem.get`, `trigger.get`, `item.get` e `event.acknowledge`. Host fora das permissões desse usuário = dependência e campos de fluxo sem dados (o chamado abre normalmente).
+
+**Variáveis opcionais** (`godesk-service.env`, valores padrão entre parênteses): `TOPDESK_TIMEOUT_SEC` (15), `TOPDESK_LOG_FILE` (`/var/log/godesk/godesk-service.log`), `GODESK_METRICS_FILE` (`/var/lib/godesk/godesk-metrics.json`), `GODESK_FLOWS_FILE`, `GODESK_FLOWS_HISTORY_FILE`, `GODESK_FLOWS_STATE_FILE`, `GODESK_DEPENDENCIES_FILE`, `GODESK_DEPENDENCIES_V2_FILE`, `TOPDESK_CONFIG` (`godesk-config.yaml`).
+
 ### 4. Habilitar o módulo no Zabbix
+
+Requisitos no host do frontend: Zabbix 6.4+ e a extensão `php-yaml` (`sudo apt install php-yaml` e reinicie o PHP-FPM/Apache). O `godesk-client` também precisa estar instalado ali: o módulo usa ele para validar e sincronizar o que é salvo.
 
 No frontend do Zabbix: **Administration → General → Modules → Scan directory**, depois habilite o **goDesk**. O menu **goDesk** aparece como seção própria na barra lateral (depois de Reports), com um item por assunto: **Rules**, **Fluxos**, **Histórico de fluxos**, **Arquitetura** e **Dependências v1**. O Super admin abre as telas de edição; os demais usuários, as de visualização (e só veem Rules, Fluxos e Arquitetura). As mesmas abas aparecem no topo de cada página, e o admin tem o atalho **👁 Visualizar** / **✎ Editar**.
 
-### 5. Apontar o Media Type do Zabbix
+Para o atendimento ver as telas de visualização, libere o módulo na role dele: **Users → User roles → Access to modules → goDesk**.
 
-Em **Alerts → Media types**, configure um Media Type do tipo Script apontando para `/usr/lib/zabbix/alertscripts/godesk`, com **apenas 2 parâmetros, nesta ordem**: `TICKET_NAME RAWDATA` (veja [dist/message.json](dist/message.json) para o template do `RAWDATA`).
+### 5. Rules: como o alerta encontra a configuração
 
-> **Atenção, mudança de versão:** até a `v1.2.x` o Media Type precisava de 7 parâmetros (`DOMAIN USER PASS TICKET_NAME RAWDATA ZABBIX_URL ZABBIX_KEY`). A partir daqui `DOMAIN`/`USER`/`PASS`/`ZABBIX_URL`/`ZABBIX_KEY` **não são mais parâmetros do Media Type** — vêm exclusivamente de `GODESK_TOPDESK_DOMAIN/USER/PASS` e `GODESK_ZABBIX_URL/KEY` em `godesk-service.env`, carregados uma vez quando o `godesk`/`godesk serve` inicia. Se seu Media Type ainda estiver com os 7 parâmetros antigos, o `godesk` vai interpretar `DOMAIN` como se fosse `TICKET_NAME` — **edite o Media Type pra deixar só `TICKET_NAME RAWDATA`, nessa ordem, antes de atualizar**.
+Cada alerta traz o nome da rule em `rule_name`, que vem da tag **`RuleName`** do evento (`{EVENT.TAGS.RuleName}`). Coloque essa tag nos triggers ou templates (ex: `RuleName = RULE_HML`) e cadastre a rule com **o mesmo nome** em **goDesk → Rules**. Uma rule referencia um **cliente** (contrato, solicitantes, grupo operador, e-mail...) e define urgência, impacto, autoclose, Teams, dependência e fluxo. Alerta sem rule cadastrada usa o **Default**.
 
-### 6. (Opcional) Healthcheck do TopDesk
+As tags `Contrato`, `OperGrp`, `Operator`, `MainCaller`, `SecCaller`, `SLA`, `Category`, `SubCategory`, `CallType`, `Urgency`, `Impact` e `Priority` no evento, se enviadas no RAWDATA, **sobrescrevem** a rule. Hoje o mais simples é fazer isso pelo fluxo (bloco **Definir campos**).
 
-Com `GODESK_TOPDESK_DOMAIN/USER/PASS` e `GODESK_HEALTHCHECK_INTERVAL` configurados em `godesk-service.env`, o `godesk serve` testa `GET /tas/api/incidents?pageSize=1` nesse intervalo, em background (não interfere no processamento de alertas), registrando sucesso/erro e latência nos logs e em `godesk --monitoring`.
+### 6. Media Type e Action no Zabbix
+
+**Media Type — Webhook (recomendado)**: o alerta vai para o `godesk serve`, que já está carregado. É mais rápido e é o único modo em que o **"um e-mail por dia"** funciona (esse controle fica na memória do serviço). Crie em **Alerts → Media types** um Media Type do tipo **Webhook**:
+
+- Parâmetros: `url` = `http://127.0.0.1:8787/alert` (o `GODESK_LISTEN_ADDR` do servidor; se o Zabbix server estiver em outro host, use um IP alcançável e libere só para ele no firewall), `token` = o `GODESK_SERVICE_TOKEN`, `ticket_name` = `{ALERT.SUBJECT}`, `rawdata` = `{ALERT.MESSAGE}`.
+- Timeout: `60s` (uma abertura com o TopDesk lento pode passar de 30 s). Attempts: 3 a 5, intervalo 30 s.
+- Script:
+
+```javascript
+var p = JSON.parse(value);
+var req = new HttpRequest();
+req.addHeader('Content-Type: application/json');
+if (p.token) {
+    req.addHeader('Authorization: Bearer ' + p.token);
+}
+var resp = req.post(p.url, JSON.stringify({ ticket_name: p.ticket_name, rawdata: p.rawdata }));
+if (req.getStatus() !== 200) {
+    throw 'goDesk HTTP ' + req.getStatus() + ': ' + resp;
+}
+return 'OK';
+```
+
+Com o Webhook, se o `godesk serve` estiver parado os alertas falham (e o Zabbix tenta de novo conforme os attempts). Acompanhe com `systemctl status godesk` e `curl -s http://127.0.0.1:8787/healthz`.
+
+**Media Type — Script (alternativa)**: tipo Script, *Script name* `godesk`, com **apenas 2 parâmetros, nesta ordem**: `{ALERT.SUBJECT}` e `{ALERT.MESSAGE}`. Cada alerta inicia um processo novo; funciona sem o serviço, mas o "um e-mail por dia" não deduplica.
+
+> **Atenção, mudança de versão:** até a `v1.2.x` o Media Type Script precisava de 7 parâmetros (`DOMAIN USER PASS TICKET_NAME RAWDATA ZABBIX_URL ZABBIX_KEY`). Hoje `DOMAIN`/`USER`/`PASS`/`ZABBIX_URL`/`ZABBIX_KEY` vêm só do `godesk-service.env`. Com os 7 parâmetros antigos, o `godesk` lê `DOMAIN` como se fosse `TICKET_NAME` — deixe só os 2.
+
+**Message template (RAWDATA)**: o assunto vira o título do chamado e a mensagem é um JSON — modelo completo em [dist/message.json](dist/message.json). Obrigatórios: `rule_name` (`{EVENT.TAGS.RuleName}`), `event_id` (`{EVENT.ID}`), `trigger` (`{EVENT.NAME}`) e `event_value` (`{EVENT.VALUE}`). Inclua também `host` (`{HOST.NAME}`), **`host_id` (`{HOST.ID}`)** — usado pelos fluxos, pela dependência e pelo "um por dia" —, `severity`, `value_item`, `date`, `hour`, `trigger_id`, `cliente` e `equipe`. Os campos de sobrescrita por tag (item 5) são opcionais.
+
+**Action**: em **Alerts → Actions → Trigger actions**, envie para o Media Type do goDesk em **Operations** e também em **Recovery operations** (é a normalização que atualiza/fecha o chamado — *autoclose* da rule). Se usar dependência ou fluxos, adicione **passos de reenvio**:
+- **Dependência**: reenviar após X min, com a condição *Problem is not acknowledged* — o alerta segurado abre chamado no reenvio se a causa já tiver normalizado.
+- **Escalonamento** (bloco *Atualizar chamado*): reenviar a cada X min enquanto o problema durar.
+- **Abrir só depois de X min**: no fluxo, `Condição event.age < X` → *Fim (não abrir)*; na action, um segundo passo depois de X min (ou mais). O primeiro envio só comenta no evento (sem ack) e o reenvio abre o chamado se o problema continuar.
+
+**Monitoramento**: logs em `/var/log/godesk/godesk-service.log` (`tail -f`), contadores em `godesk --monitoring`, serviço em `systemctl status godesk` e `curl -s http://127.0.0.1:8787/healthz` (`{"status":"ok"}`).
+
+**Healthcheck do TopDesk (opcional)**: com `GODESK_HEALTHCHECK_INTERVAL` (ex: `5m`), o `godesk serve` testa `GET /tas/api/incidents?pageSize=1` nesse intervalo, em background, e registra sucesso/erro e latência nos logs e em `godesk --monitoring`.
 
 ### 7. (Opcional) Notificação no MS Teams
 

@@ -1,3 +1,5 @@
+> **Documento antigo** (primeira versão do módulo, só com a edição do YAML). As instruções atuais de instalação e configuração estão no [README.md](README.md); este arquivo fica só como histórico.
+
 
 # 🧠 goDesk Zabbix Module
 
