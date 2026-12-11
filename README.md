@@ -188,6 +188,18 @@ Os fluxos ficam em `/etc/zabbix/godesk/godesk-flows.yaml` (alterável com `GODES
 
 Use [install.sh](install.sh) — compila/copia os arquivos na mão, com as mesmas opções (módulo, binário, configs, serviço systemd). Útil se o host não tem acesso ao repositório APT.
 
+## Remover o goDesk
+
+[uninstall.sh](uninstall.sh) remove tudo do goDesk da máquina: serviço (inclusive o `/etc/systemd/system/godesk.service` de instalações manuais antigas), pacotes apt, binários em `/usr/lib/zabbix/alertscripts` (qualquer nome começando com `godesk`), módulo do frontend, `/etc/zabbix/godesk`, `/var/log/godesk`, `/var/lib/godesk`, repositório apt e processos que sobraram.
+
+```bash
+sudo ./uninstall.sh          # simulação: só lista o que encontrou
+sudo ./uninstall.sh --yes    # remove (backup antes em /root/godesk-backup-*.tar.gz)
+sudo ./uninstall.sh --yes --keep-config --keep-repo   # limpar uma instalação antiga e reinstalar pelo apt mantendo rules/fluxos/tokens
+```
+
+Antes, desabilite o módulo em **Administration → General → Modules**; o media type e as actions ficam no banco do Zabbix e são removidos pela UI.
+
 ## Empacotamento e releases
 
 Detalhes de como os `.deb` são gerados e publicados (chave GPG, GitHub Actions, GitHub Pages) em [packaging/README.md](packaging/README.md).
