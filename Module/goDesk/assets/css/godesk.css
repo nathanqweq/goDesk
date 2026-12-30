@@ -265,74 +265,74 @@
    Dark theme (Zabbix)
 ========================================================= */
 
-[theme='dark-theme'] .godesk-module .gd-subtitle,
-[theme='dark-theme'] .godesk-module .gd-k,
-[theme='dark-theme'] .godesk-module .gd-muted,
-[theme='dark-theme'] .godesk-module .gd-field label {
+[theme*='dark'] .godesk-module .gd-subtitle,
+[theme*='dark'] .godesk-module .gd-k,
+[theme*='dark'] .godesk-module .gd-muted,
+[theme*='dark'] .godesk-module .gd-field label {
   color: #b6b6b6;
 }
 
-[theme='dark-theme'] .godesk-module .gd-card {
+[theme*='dark'] .godesk-module .gd-card {
   background: #1f1f23;
   border: 1px solid #333;
   box-shadow: 0 2px 8px rgba(0,0,0,.30);
 }
 
-[theme='dark-theme'] .godesk-module .gd-divider {
+[theme*='dark'] .godesk-module .gd-divider {
   background: rgba(255,255,255,.10);
 }
 
-[theme='dark-theme'] .godesk-module .gd-field input[type="text"] {
+[theme*='dark'] .godesk-module .gd-field input[type="text"] {
   background: #2b2b30;
   border: 1px solid #444;
   color: #eee;
 }
 
-[theme='dark-theme'] .godesk-module .gd-field textarea {
+[theme*='dark'] .godesk-module .gd-field textarea {
   background: #2b2b30;
   border: 1px solid #444;
   color: #eee;
 }
 
-[theme='dark-theme'] .godesk-module .gd-v {
+[theme*='dark'] .godesk-module .gd-v {
   color: #eee;
 }
 
-[theme='dark-theme'] .godesk-module .gd-tag {
+[theme*='dark'] .godesk-module .gd-tag {
   background: #2b2f36;
   border: 1px solid #444;
   color: #eee;
 }
 
-[theme='dark-theme'] .godesk-module .gd-btn {
+[theme*='dark'] .godesk-module .gd-btn {
   background: #2b2f36;
   border: 1px solid #444;
   color: #eee;
 }
 
-[theme='dark-theme'] .godesk-module .gd-btn:hover {
+[theme*='dark'] .godesk-module .gd-btn:hover {
   background: #383e47;
 }
 
-[theme='dark-theme'] .godesk-module .gd-btn-primary {
+[theme*='dark'] .godesk-module .gd-btn-primary {
   background: #243447;
   border-color: #35506f;
 }
 
-[theme='dark-theme'] .godesk-module .gd-btn-primary:hover {
+[theme*='dark'] .godesk-module .gd-btn-primary:hover {
   background: #2a3e55;
 }
 
-[theme='dark-theme'] .godesk-module .gd-btn-danger {
+[theme*='dark'] .godesk-module .gd-btn-danger {
   background: #3a2626;
   border-color: #5a2f2f;
 }
 
-[theme='dark-theme'] .godesk-module .gd-btn-danger:hover {
+[theme*='dark'] .godesk-module .gd-btn-danger:hover {
   background: #452c2c;
 }
 
-[theme='dark-theme'] .godesk-module .gd-client-card {
+[theme*='dark'] .godesk-module .gd-client-card {
   background: #17171a;
   border: 1px solid #333;
 }
@@ -520,24 +520,24 @@
   .godesk-module .gd-topo-side { width: auto; flex: 1 1 auto; }
 }
 
-[theme='dark-theme'] .godesk-module .gd-topo-canvas-wrap {
+[theme*='dark'] .godesk-module .gd-topo-canvas-wrap {
   background-color: #17171a;
   background-image: radial-gradient(circle, #2c2c33 1px, transparent 1px);
   border-color: #333;
 }
-[theme='dark-theme'] .godesk-module .gd-topo-side { border-color: #333; }
-[theme='dark-theme'] .godesk-module .gd-topo-simbar { background: #1c2430; border-color: #35506f; }
-[theme='dark-theme'] .godesk-module .gd-topo-node .gd-topo-box { fill: #2b2f36; stroke: #7d8899; }
-[theme='dark-theme'] .godesk-module .gd-topo-node text { fill: #e8e8e8; }
-[theme='dark-theme'] .godesk-module .gd-topo-node.is-root .gd-topo-box { fill: #4a6487; stroke: #4a6487; }
-[theme='dark-theme'] .godesk-module .gd-topo-node.sim-held .gd-topo-box { fill: #8a6516; stroke: #e0a030; }
-[theme='dark-theme'] .godesk-module .gd-topo-node.sim-cut .gd-topo-box { fill: #24262b; }
-[theme='dark-theme'] .godesk-module .gd-topo-node.sim-cut text { fill: #8b8f97; }
-[theme='dark-theme'] .godesk-module .gd-topo-link { stroke: #6b7686; }
-[theme='dark-theme'] .godesk-module .gd-topo-status rect { fill: #24262b; stroke: #555; }
-[theme='dark-theme'] .godesk-module .gd-topo-status text { fill: #e8e8e8; }
-[theme='dark-theme'] .godesk-module .gd-topo-linklist li { border-bottom-color: rgba(255,255,255,.08); }
-[theme='dark-theme'] .godesk-module .gd-topo-legend-item i.is-isolated { background: #2b2f36; }
+[theme*='dark'] .godesk-module .gd-topo-side { border-color: #333; }
+[theme*='dark'] .godesk-module .gd-topo-simbar { background: #1c2430; border-color: #35506f; }
+[theme*='dark'] .godesk-module .gd-topo-node .gd-topo-box { fill: #2b2f36; stroke: #7d8899; }
+[theme*='dark'] .godesk-module .gd-topo-node text { fill: #e8e8e8; }
+[theme*='dark'] .godesk-module .gd-topo-node.is-root .gd-topo-box { fill: #4a6487; stroke: #4a6487; }
+[theme*='dark'] .godesk-module .gd-topo-node.sim-held .gd-topo-box { fill: #8a6516; stroke: #e0a030; }
+[theme*='dark'] .godesk-module .gd-topo-node.sim-cut .gd-topo-box { fill: #24262b; }
+[theme*='dark'] .godesk-module .gd-topo-node.sim-cut text { fill: #8b8f97; }
+[theme*='dark'] .godesk-module .gd-topo-link { stroke: #6b7686; }
+[theme*='dark'] .godesk-module .gd-topo-status rect { fill: #24262b; stroke: #555; }
+[theme*='dark'] .godesk-module .gd-topo-status text { fill: #e8e8e8; }
+[theme*='dark'] .godesk-module .gd-topo-linklist li { border-bottom-color: rgba(255,255,255,.08); }
+[theme*='dark'] .godesk-module .gd-topo-legend-item i.is-isolated { background: #2b2f36; }
 
 /* =========================================================
    Fluxos (godesk.flows.edit)
@@ -647,31 +647,31 @@
   .godesk-module .gd-flow-test-grid { grid-template-columns: 1fr; }
 }
 
-[theme='dark-theme'] .godesk-module .gd-flow-canvas-wrap {
+[theme*='dark'] .godesk-module .gd-flow-canvas-wrap {
   background-color: #17171a;
   background-image: radial-gradient(circle, #2c2c33 1px, transparent 1px);
   border-color: #333;
 }
-[theme='dark-theme'] .godesk-module .gd-flow-side { border-color: #333; }
-[theme='dark-theme'] .godesk-module .gd-flow-box { fill: #2b2f36; stroke: #7d8899; }
-[theme='dark-theme'] .godesk-module .gd-flow-title,
-[theme='dark-theme'] .godesk-module .gd-flow-line { fill: #e8e8e8; }
-[theme='dark-theme'] .godesk-module .gd-flow-port-label { fill: #aab3bf; }
-[theme='dark-theme'] .godesk-module .gd-flow-head { fill: #39404a; }
-[theme='dark-theme'] .godesk-module .gd-flow-t-start .gd-flow-head { fill: #2d4669; }
-[theme='dark-theme'] .godesk-module .gd-flow-t-if .gd-flow-head { fill: #5c4a1e; }
-[theme='dark-theme'] .godesk-module .gd-flow-t-switch .gd-flow-head { fill: #4a3a66; }
-[theme='dark-theme'] .godesk-module .gd-flow-t-set .gd-flow-head { fill: #24513a; }
-[theme='dark-theme'] .godesk-module .gd-flow-t-end .gd-flow-head { fill: #3b4048; }
-[theme='dark-theme'] .godesk-module .gd-flow-node.is-skip .gd-flow-head { fill: #6a2a2a; }
-[theme='dark-theme'] .godesk-module .gd-flow-port-in,
-[theme='dark-theme'] .godesk-module .gd-flow-port-out { fill: #2b2f36; }
-[theme='dark-theme'] .godesk-module .gd-flow-port-out.is-linked { fill: #2f6fdf; }
-[theme='dark-theme'] .godesk-module .gd-flow-link { stroke: #6b7686; }
-[theme='dark-theme'] .godesk-module .gd-flow-arrowhead { fill: #6b7686; }
-[theme='dark-theme'] .godesk-module .gd-flow-test { background: #1c2430; border-color: #35506f; }
-[theme='dark-theme'] .godesk-module .gd-flow-var { background: #24303f; border-color: #35506f; color: #e8e8e8; }
-[theme='dark-theme'] .godesk-module .gd-flow-cal { border-bottom-color: #333; }
+[theme*='dark'] .godesk-module .gd-flow-side { border-color: #333; }
+[theme*='dark'] .godesk-module .gd-flow-box { fill: #2b2f36; stroke: #7d8899; }
+[theme*='dark'] .godesk-module .gd-flow-title,
+[theme*='dark'] .godesk-module .gd-flow-line { fill: #e8e8e8; }
+[theme*='dark'] .godesk-module .gd-flow-port-label { fill: #aab3bf; }
+[theme*='dark'] .godesk-module .gd-flow-head { fill: #39404a; }
+[theme*='dark'] .godesk-module .gd-flow-t-start .gd-flow-head { fill: #2d4669; }
+[theme*='dark'] .godesk-module .gd-flow-t-if .gd-flow-head { fill: #5c4a1e; }
+[theme*='dark'] .godesk-module .gd-flow-t-switch .gd-flow-head { fill: #4a3a66; }
+[theme*='dark'] .godesk-module .gd-flow-t-set .gd-flow-head { fill: #24513a; }
+[theme*='dark'] .godesk-module .gd-flow-t-end .gd-flow-head { fill: #3b4048; }
+[theme*='dark'] .godesk-module .gd-flow-node.is-skip .gd-flow-head { fill: #6a2a2a; }
+[theme*='dark'] .godesk-module .gd-flow-port-in,
+[theme*='dark'] .godesk-module .gd-flow-port-out { fill: #2b2f36; }
+[theme*='dark'] .godesk-module .gd-flow-port-out.is-linked { fill: #2f6fdf; }
+[theme*='dark'] .godesk-module .gd-flow-link { stroke: #6b7686; }
+[theme*='dark'] .godesk-module .gd-flow-arrowhead { fill: #6b7686; }
+[theme*='dark'] .godesk-module .gd-flow-test { background: #1c2430; border-color: #35506f; }
+[theme*='dark'] .godesk-module .gd-flow-var { background: #24303f; border-color: #35506f; color: #e8e8e8; }
+[theme*='dark'] .godesk-module .gd-flow-cal { border-bottom-color: #333; }
 
 /* fluxos: blocos tabela / atualizar chamado / http, histórico */
 .godesk-module .gd-flow-t-table .gd-flow-head { fill: #d8eef3; }
@@ -704,12 +704,12 @@
   .godesk-module .gd-flow-hist-item summary { grid-template-columns: 1fr; }
 }
 
-[theme='dark-theme'] .godesk-module .gd-flow-t-table .gd-flow-head { fill: #1f4c56; }
-[theme='dark-theme'] .godesk-module .gd-flow-t-update .gd-flow-head { fill: #6a3b1c; }
-[theme='dark-theme'] .godesk-module .gd-flow-t-http .gd-flow-head { fill: #33376a; }
-[theme='dark-theme'] .godesk-module .gd-flow-hist-item,
-[theme='dark-theme'] .godesk-module .gd-flow-hist-item[open] summary { border-color: #333; }
-[theme='dark-theme'] .godesk-module .gd-warn-pill { background: #5a3a10; color: #f5d2a0; }
+[theme*='dark'] .godesk-module .gd-flow-t-table .gd-flow-head { fill: #1f4c56; }
+[theme*='dark'] .godesk-module .gd-flow-t-update .gd-flow-head { fill: #6a3b1c; }
+[theme*='dark'] .godesk-module .gd-flow-t-http .gd-flow-head { fill: #33376a; }
+[theme*='dark'] .godesk-module .gd-flow-hist-item,
+[theme*='dark'] .godesk-module .gd-flow-hist-item[open] summary { border-color: #333; }
+[theme*='dark'] .godesk-module .gd-warn-pill { background: #5a3a10; color: #f5d2a0; }
 
 /* fluxos: condição múltipla, grupos de regras, transformar */
 .godesk-module .gd-flow-t-branch .gd-flow-head { fill: #f6e7b8; }
@@ -733,17 +733,17 @@
 .godesk-module .gd-flow-branch-head { display: flex; gap: 4px; align-items: center; margin-bottom: 4px; }
 .godesk-module .gd-flow-branch-head input { flex: 1 1 auto; min-width: 0; }
 .godesk-module .gd-flow-branch-else { background: rgba(0, 0, 0, .03); }
-[theme='dark-theme'] .godesk-module .gd-flow-t-branch .gd-flow-head { fill: #5a4a1a; }
-[theme='dark-theme'] .godesk-module .gd-flow-t-transform .gd-flow-head { fill: #3d4a26; }
-[theme='dark-theme'] .godesk-module .gd-flow-group { border-left-color: #35506f; background: rgba(47, 111, 223, .08); }
-[theme='dark-theme'] .godesk-module .gd-flow-branch { border-color: #333; }
-[theme='dark-theme'] .godesk-module .gd-flow-branch-else { background: rgba(255, 255, 255, .04); }
+[theme*='dark'] .godesk-module .gd-flow-t-branch .gd-flow-head { fill: #5a4a1a; }
+[theme*='dark'] .godesk-module .gd-flow-t-transform .gd-flow-head { fill: #3d4a26; }
+[theme*='dark'] .godesk-module .gd-flow-group { border-left-color: #35506f; background: rgba(47, 111, 223, .08); }
+[theme*='dark'] .godesk-module .gd-flow-branch { border-color: #333; }
+[theme*='dark'] .godesk-module .gd-flow-branch-else { background: rgba(255, 255, 255, .04); }
 
 /* fluxos: texto no chamado, ação no Zabbix */
 .godesk-module .gd-flow-t-note .gd-flow-head { fill: #f3dcef; }
 .godesk-module .gd-flow-t-zabbix .gd-flow-head { fill: #f9d6d0; }
-[theme='dark-theme'] .godesk-module .gd-flow-t-note .gd-flow-head { fill: #5a2f55; }
-[theme='dark-theme'] .godesk-module .gd-flow-t-zabbix .gd-flow-head { fill: #5e2a22; }
+[theme*='dark'] .godesk-module .gd-flow-t-note .gd-flow-head { fill: #5a2f55; }
+[theme*='dark'] .godesk-module .gd-flow-t-zabbix .gd-flow-head { fill: #5e2a22; }
 
 /* fluxos: limitar, subfluxo, e-mail, nota no desenho */
 .godesk-module .gd-flow-t-limit .gd-flow-head { fill: #dfe8f7; }
@@ -752,11 +752,11 @@
 .godesk-module .gd-flow-t-comment .gd-flow-box { fill: #fff8c4; stroke: #e2cf6a; stroke-dasharray: 4 3; }
 .godesk-module .gd-flow-t-comment .gd-flow-head { fill: #fbeea0; }
 .godesk-module .gd-flow-t-comment .gd-flow-line { font-style: italic; }
-[theme='dark-theme'] .godesk-module .gd-flow-t-limit .gd-flow-head { fill: #2c3e5c; }
-[theme='dark-theme'] .godesk-module .gd-flow-t-subflow .gd-flow-head { fill: #1f4a46; }
-[theme='dark-theme'] .godesk-module .gd-flow-t-email .gd-flow-head { fill: #4e3a26; }
-[theme='dark-theme'] .godesk-module .gd-flow-t-comment .gd-flow-box { fill: #4a4520; stroke: #8a7d2c; }
-[theme='dark-theme'] .godesk-module .gd-flow-t-comment .gd-flow-head { fill: #5c5524; }
+[theme*='dark'] .godesk-module .gd-flow-t-limit .gd-flow-head { fill: #2c3e5c; }
+[theme*='dark'] .godesk-module .gd-flow-t-subflow .gd-flow-head { fill: #1f4a46; }
+[theme*='dark'] .godesk-module .gd-flow-t-email .gd-flow-head { fill: #4e3a26; }
+[theme*='dark'] .godesk-module .gd-flow-t-comment .gd-flow-box { fill: #4a4520; stroke: #8a7d2c; }
+[theme*='dark'] .godesk-module .gd-flow-t-comment .gd-flow-head { fill: #5c5524; }
 
 /* =========================================================
    Fluxos: editor com modal, seletor de blocos e cartões
@@ -985,9 +985,9 @@
   border-color: #2f6fdf;
   outline: none;
 }
-[theme='dark-theme'] .godesk-module .gd-flow-vars { background: #1d2127; }
-[theme='dark-theme'] .godesk-module .gd-flow-vars .gd-flow-var { color: #9cc0ff; background: #262b33; border-color: #3d4a5e; }
-[theme='dark-theme'] .godesk-module .gd-flow-vars .gd-flow-var:hover { color: #fff; background: #2f6fdf; border-color: #2f6fdf; }
+[theme*='dark'] .godesk-module .gd-flow-vars { background: #1d2127; }
+[theme*='dark'] .godesk-module .gd-flow-vars .gd-flow-var { color: #9cc0ff; background: #262b33; border-color: #3d4a5e; }
+[theme*='dark'] .godesk-module .gd-flow-vars .gd-flow-var:hover { color: #fff; background: #2f6fdf; border-color: #2f6fdf; }
 .godesk-module .gd-flow-modal-body .gd-flow-group { border-radius: 6px; }
 
 /* seletor de blocos */
@@ -1057,24 +1057,24 @@
 }
 
 /* tema escuro */
-[theme='dark-theme'] .godesk-module .gd-flow-canvas-wrap {
+[theme*='dark'] .godesk-module .gd-flow-canvas-wrap {
   background-color: #1d2127;
   border-color: #333a44;
   background-image: radial-gradient(circle, #343b46 1px, transparent 1px);
 }
-[theme='dark-theme'] .godesk-module .gd-flow-box { fill: #262b33; stroke: #3d4552; }
-[theme='dark-theme'] .godesk-module .gd-flow-head-line { fill: rgba(255, 255, 255, .06); }
-[theme='dark-theme'] .godesk-module .gd-flow-link-del circle { fill: #262b33; }
-[theme='dark-theme'] .godesk-module .gd-flow-modal-dialog,
-[theme='dark-theme'] .godesk-module .gd-flow-picker-panel { background: #22262d; color: #e8e8e8; }
-[theme='dark-theme'] .godesk-module .gd-flow-modal-head,
-[theme='dark-theme'] .godesk-module .gd-flow-picker-head { border-bottom-color: #343b46; }
-[theme='dark-theme'] .godesk-module .gd-flow-modal-foot { background: #1d2127; border-top-color: #343b46; }
-[theme='dark-theme'] .godesk-module .gd-flow-modal-x:hover { background: rgba(255, 255, 255, .08); }
-[theme='dark-theme'] .godesk-module .gd-flow-help { background: #1d2127; }
-[theme='dark-theme'] .godesk-module .gd-flow-picker-item { background: #262b33; border-color: #3a414c; }
-[theme='dark-theme'] .godesk-module .gd-flow-picker-hint:not(:empty) { background: #1f2a3d; }
-[theme='dark-theme'] .godesk-module .gd-flow-issues { background: #4a3214; border-color: #7a5420; color: #f5d2a0; }
+[theme*='dark'] .godesk-module .gd-flow-box { fill: #262b33; stroke: #3d4552; }
+[theme*='dark'] .godesk-module .gd-flow-head-line { fill: rgba(255, 255, 255, .06); }
+[theme*='dark'] .godesk-module .gd-flow-link-del circle { fill: #262b33; }
+[theme*='dark'] .godesk-module .gd-flow-modal-dialog,
+[theme*='dark'] .godesk-module .gd-flow-picker-panel { background: #22262d; color: #e8e8e8; }
+[theme*='dark'] .godesk-module .gd-flow-modal-head,
+[theme*='dark'] .godesk-module .gd-flow-picker-head { border-bottom-color: #343b46; }
+[theme*='dark'] .godesk-module .gd-flow-modal-foot { background: #1d2127; border-top-color: #343b46; }
+[theme*='dark'] .godesk-module .gd-flow-modal-x:hover { background: rgba(255, 255, 255, .08); }
+[theme*='dark'] .godesk-module .gd-flow-help { background: #1d2127; }
+[theme*='dark'] .godesk-module .gd-flow-picker-item { background: #262b33; border-color: #3a414c; }
+[theme*='dark'] .godesk-module .gd-flow-picker-hint:not(:empty) { background: #1f2a3d; }
+[theme*='dark'] .godesk-module .gd-flow-issues { background: #4a3214; border-color: #7a5420; color: #f5d2a0; }
 
 /* =========================================================
    Abas do goDesk (views/inc.nav.php)
@@ -1124,11 +1124,11 @@
   .godesk-module .gd-nav { flex-wrap: wrap; }
   .godesk-module .gd-nav-tab { padding: 8px 10px; }
 }
-[theme='dark-theme'] .godesk-module .gd-nav { border-bottom-color: #383f4a; }
-[theme='dark-theme'] .godesk-module .gd-nav-tab.is-active { color: #9cc0ff; background: rgba(47, 111, 223, .16); }
-[theme='dark-theme'] .godesk-module .gd-nav-tab:hover { background: rgba(47, 111, 223, .12); }
-[theme='dark-theme'] .godesk-module .gd-nav-switch { color: #9cc0ff; border-color: #3d4a5e; }
-[theme='dark-theme'] .godesk-module .gd-nav-switch:hover { color: #fff; background: #2f6fdf; border-color: #2f6fdf; }
+[theme*='dark'] .godesk-module .gd-nav { border-bottom-color: #383f4a; }
+[theme*='dark'] .godesk-module .gd-nav-tab.is-active { color: #9cc0ff; background: rgba(47, 111, 223, .16); }
+[theme*='dark'] .godesk-module .gd-nav-tab:hover { background: rgba(47, 111, 223, .12); }
+[theme*='dark'] .godesk-module .gd-nav-switch { color: #9cc0ff; border-color: #3d4a5e; }
+[theme*='dark'] .godesk-module .gd-nav-switch:hover { color: #fff; background: #2f6fdf; border-color: #2f6fdf; }
 
 /* =========================================================
    Revisão geral das páginas (vale para todas as telas do goDesk)
@@ -1273,23 +1273,23 @@
 }
 
 /* tema escuro */
-[theme='dark-theme'] .godesk-module .gd-card { border-color: #333a44; }
-[theme='dark-theme'] .godesk-module .gd-field label { color: #b6bcc6; }
-[theme='dark-theme'] .godesk-module input[type="text"],
-[theme='dark-theme'] .godesk-module input[type="number"],
-[theme='dark-theme'] .godesk-module input[type="time"],
-[theme='dark-theme'] .godesk-module input[type="date"],
-[theme='dark-theme'] .godesk-module input[type="datetime-local"],
-[theme='dark-theme'] .godesk-module input[type="search"],
-[theme='dark-theme'] .godesk-module input[type="email"],
-[theme='dark-theme'] .godesk-module input[type="url"],
-[theme='dark-theme'] .godesk-module select,
-[theme='dark-theme'] .godesk-module textarea { background-color: #2b2f36; border-color: #454c58; color: #eee; }
-[theme='dark-theme'] .godesk-module input:disabled,
-[theme='dark-theme'] .godesk-module select:disabled,
-[theme='dark-theme'] .godesk-module textarea:disabled { background-color: #22262d; color: #aab1bb; }
-[theme='dark-theme'] .godesk-module .gd-btn-primary { background: #2f6fdf; border-color: #2f6fdf; color: #fff; }
-[theme='dark-theme'] .godesk-module .gd-btn-primary:hover { background: #3b7ced; }
-[theme='dark-theme'] .godesk-module .gd-btn-danger { background: transparent; border-color: #6a3333; color: #f19a9a; }
-[theme='dark-theme'] .godesk-module .gd-btn-danger:hover { background: #3a2626; }
-[theme='dark-theme'] .godesk-module .gd-savebar { background: rgba(31, 31, 35, .94); border-color: #333a44; }
+[theme*='dark'] .godesk-module .gd-card { border-color: #333a44; }
+[theme*='dark'] .godesk-module .gd-field label { color: #b6bcc6; }
+[theme*='dark'] .godesk-module input[type="text"],
+[theme*='dark'] .godesk-module input[type="number"],
+[theme*='dark'] .godesk-module input[type="time"],
+[theme*='dark'] .godesk-module input[type="date"],
+[theme*='dark'] .godesk-module input[type="datetime-local"],
+[theme*='dark'] .godesk-module input[type="search"],
+[theme*='dark'] .godesk-module input[type="email"],
+[theme*='dark'] .godesk-module input[type="url"],
+[theme*='dark'] .godesk-module select,
+[theme*='dark'] .godesk-module textarea { background-color: #2b2f36; border-color: #454c58; color: #eee; }
+[theme*='dark'] .godesk-module input:disabled,
+[theme*='dark'] .godesk-module select:disabled,
+[theme*='dark'] .godesk-module textarea:disabled { background-color: #22262d; color: #aab1bb; }
+[theme*='dark'] .godesk-module .gd-btn-primary { background: #2f6fdf; border-color: #2f6fdf; color: #fff; }
+[theme*='dark'] .godesk-module .gd-btn-primary:hover { background: #3b7ced; }
+[theme*='dark'] .godesk-module .gd-btn-danger { background: transparent; border-color: #6a3333; color: #f19a9a; }
+[theme*='dark'] .godesk-module .gd-btn-danger:hover { background: #3a2626; }
+[theme*='dark'] .godesk-module .gd-savebar { background: rgba(31, 31, 35, .94); border-color: #333a44; }

@@ -4,9 +4,10 @@
  * Usa o mesmo godesk-topology.js do editor, em modo readonly (data.readonly):
  * só o modo Simular, sem arrastar, sem campos editáveis, sem salvar.
  */
-(new CHtmlPage())
-	->setTitle($data['title'])
-	->show();
+// O conteúdo é capturado e entra dentro do <main> da página: no Zabbix 8.0
+// o CHtmlPage embrulha header/main/footer numa div.layout-wrapper e qualquer
+// echo depois do show() ficava fora dela (caía na coluna do menu lateral).
+ob_start();
 
 function h($s) { return htmlspecialchars((string)$s, ENT_QUOTES, 'UTF-8'); }
 
@@ -65,3 +66,8 @@ echo '<script type="application/json" id="gd-topo-data">'.json_encode([
 ], JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT).'</script>';
 
 echo '</div></div>';
+
+(new CHtmlPage())
+	->setTitle($data['title'])
+	->addItem(new CObject(ob_get_clean()))
+	->show();

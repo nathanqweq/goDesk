@@ -4,9 +4,10 @@
  * Usa o mesmo godesk-flows.js do editor com data.readonly: dá pra navegar,
  * clicar nos blocos e testar com problemas reais, sem editar nem salvar.
  */
-(new CHtmlPage())
-	->setTitle($data['title'])
-	->show();
+// O conteúdo é capturado e entra dentro do <main> da página: no Zabbix 8.0
+// o CHtmlPage embrulha header/main/footer numa div.layout-wrapper e qualquer
+// echo depois do show() ficava fora dela (caía na coluna do menu lateral).
+ob_start();
 
 function h($s) { return htmlspecialchars((string)$s, ENT_QUOTES, 'UTF-8'); }
 
@@ -62,3 +63,8 @@ echo '<script type="application/json" id="gd-flow-data">'.json_encode([
 ], JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_INVALID_UTF8_SUBSTITUTE).'</script>';
 
 echo '</div></div>';
+
+(new CHtmlPage())
+	->setTitle($data['title'])
+	->addItem(new CObject(ob_get_clean()))
+	->show();
