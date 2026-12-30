@@ -399,12 +399,21 @@ func (c Client) EventInfo(eventID string) (EventInfo, error) {
 	if strings.TrimSpace(eventID) == "" {
 		return EventInfo{}, nil
 	}
-	raw, err := c.call("event.get", map[string]any{
-		"output":              []string{"eventid", "clock", "acknowledged"},
-		"eventids":            []string{eventID},
-		"selectTags":          []string{"tag", "value"},
-		"select_acknowledges": []string{"userid", "action", "message"},
-	})
+	// selectAcknowledges é o nome atual (o antigo select_acknowledges foi
+	// removido no 7.4/8.0, que recusam parâmetro desconhecido); Zabbix
+	// antigo (6.0) só conhece select_acknowledges → tenta com ele
+	params := map[string]any{
+		"output":             []string{"eventid", "clock", "acknowledged"},
+		"eventids":           []string{eventID},
+		"selectTags":         []string{"tag", "value"},
+		"selectAcknowledges": []string{"userid", "action", "message"},
+	}
+	raw, err := c.call("event.get", params)
+	if err != nil {
+		params["select_acknowledges"] = params["selectAcknowledges"]
+		delete(params, "selectAcknowledges")
+		raw, err = c.call("event.get", params)
+	}
 	if err != nil {
 		return EventInfo{}, err
 	}

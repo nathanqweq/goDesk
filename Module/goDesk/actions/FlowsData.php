@@ -136,11 +136,20 @@ class FlowsData extends CController {
 
 		// reconhecido pelo atendimento: ack de alguém além do usuário do
 		// goDesk (identificado pelas mensagens "Chamado ..." que ele grava)
-		$acks = \API::Event()->get([
+		// selectAcknowledges é o nome atual (select_acknowledges foi removido
+		// no 7.4/8.0, que recusa parâmetro desconhecido); se a API recusar,
+		// tenta o nome antigo (Zabbix mais velho)
+		$ack_params = [
 			'output' => ['eventid', 'acknowledged'],
 			'eventids' => [$eventid],
-			'select_acknowledges' => ['userid', 'action', 'message']
-		]);
+			'selectAcknowledges' => ['userid', 'action', 'message']
+		];
+		$acks = \API::Event()->get($ack_params);
+		if ($acks === false) {
+			$ack_params['select_acknowledges'] = $ack_params['selectAcknowledges'];
+			unset($ack_params['selectAcknowledges']);
+			$acks = \API::Event()->get($ack_params);
+		}
 		$acked = $acked_user = false;
 		if ($acks) {
 			$acked = ((string)$acks[0]['acknowledged'] === '1');

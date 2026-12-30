@@ -85,3 +85,44 @@ func TestCallNotConfigured(t *testing.T) {
 		t.Fatalf("esperava ErrNotConfigured, veio %v", err)
 	}
 }
+
+// Zabbix 7.4/8.0 removeu select_acknowledges (recusa com "unexpected
+// parameter") e o 6.0 só conhece ele: EventInfo precisa funcionar nos dois.
+func TestEventInfoAcknowledgesParamAcrossVersions(t *testing.T) {
+	for _, tc := range []struct {
+		name   string
+		accept string // único nome de parâmetro que o servidor aceita
+		calls  int
+	}{
+		{"zabbix 8.0", "selectAcknowledges", 1},
+		{"zabbix 6.0", "select_acknowledges", 2},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			var calls int
+			srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+				calls++
+				var req rpcReq
+				_ = json.NewDecoder(r.Body).Decode(&req)
+				for _, k := range []string{"selectAcknowledges", "select_acknowledges"} {
+					if _, ok := req.Params[k]; ok && k != tc.accept {
+						w.Write([]byte(`{"jsonrpc":"2.0","error":{"code":-32602,"message":"Invalid params.","data":"Invalid parameter \"/\": unexpected parameter \"` + k + `\"."},"id":1}`))
+						return
+					}
+				}
+				w.Write([]byte(`{"jsonrpc":"2.0","result":[{"eventid":"1","clock":"1700000000","acknowledged":"1","tags":[],"acknowledges":[{"userid":"5","action":"2","message":""}]}],"id":1}`))
+			}))
+			defer srv.Close()
+
+			info, err := (Client{BaseURL: srv.URL, Token: "x"}).EventInfo("1")
+			if err != nil {
+				t.Fatalf("erro inesperado: %v", err)
+			}
+			if !info.Found || !info.AckedByUser {
+				t.Fatalf("esperava evento encontrado e reconhecido por usuário, veio %+v", info)
+			}
+			if calls != tc.calls {
+				t.Fatalf("esperava %d chamada(s), veio %d", tc.calls, calls)
+			}
+		})
+	}
+}
