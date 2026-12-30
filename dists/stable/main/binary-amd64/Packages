@@ -1,13 +1,13 @@
 Package: godesk
-Version: 1.17.0
+Version: 1.17.2
 Architecture: amd64
 Maintainer: Nathan Quadros <nathanq_@hotmail.com>
 Depends: systemd
-Filename: pool/main/g/godesk/godesk_1.17.0_amd64.deb
-Size: 5353614
-MD5sum: e6b4914ec92172834ad4444119f35f48
-SHA1: 4392efef590a04ce5c5c64ed3db0dfa1575930af
-SHA256: 99670dd405bd8417c70d1881e23a5719cba60d802ead92da5943f68b44d6cf96
+Filename: pool/main/g/godesk/godesk_1.17.2_amd64.deb
+Size: 5355130
+MD5sum: b55f776690c33235a8f48b2b4991e747
+SHA1: b85db85af63275ae9ab1f28aafe4a6e748f63b07
+SHA256: 364f0a8cb5819cbe788684e35e278d71aaa1b3b7bbad07a33cc7bb947aba89d0
 Section: net
 Priority: optional
 Homepage: https://github.com/nathanqweq/goDesk
@@ -17,15 +17,15 @@ Description: goDesk - automacao Zabbix + TopDesk
  modo servico systemd (HTTP, godesk serve).
 
 Package: godesk-client
-Version: 1.17.0
+Version: 1.17.2
 Architecture: amd64
 Maintainer: Nathan Quadros <nathanq_@hotmail.com>
 Recommends: php-yaml
-Filename: pool/main/g/godesk-client/godesk-client_1.17.0_amd64.deb
-Size: 4654748
-MD5sum: 1083d3a781298b17c8ee1b9e3f73a1bb
-SHA1: b55678baa6c10cdfaaa593c9e4190b74c9508e81
-SHA256: c0375f68e11427cc86a353f3cba9fbeb7e84c7e9720be123840ed3860fe02e2f
+Filename: pool/main/g/godesk-client/godesk-client_1.17.2_amd64.deb
+Size: 4655036
+MD5sum: 7235431ce43a8d47f8b8a67162ddb0a5
+SHA1: acfd7bd4f905a5cb80dd9cdb5ef08a861a39c431
+SHA256: 6e22ebda83d67220e29346d7018a63bcd7124f0a617e185c583a23504dfcde68
 Section: net
 Priority: optional
 Homepage: https://github.com/nathanqweq/goDesk
